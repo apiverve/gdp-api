@@ -11,7 +11,7 @@ namespace APIVerve.API.GDPData
     public class GDPDataQueryOptions
     {
         /// <summary>
-        /// ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR). UK and EL are accepted for GB and GR
+        /// ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR) or the English country name (e.g., Germany). UK and EL are accepted for GB and GR
         /// </summary>
         [JsonProperty("country")]
         public string Country { get; set; }
