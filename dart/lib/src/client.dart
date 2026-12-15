@@ -49,7 +49,7 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/gdp?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [country] (required) - ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR). UK and EL are accepted for GB and GR [minLength: 2, maxLength: 3]
+/// * [country] (required) - ISO 2 or 3-letter country code (e.g., US, USA, GB, GBR) or the English country name (e.g., Germany). UK and EL are accepted for GB and GR [minLength: 2, maxLength: 60]
 /// * [year] - Specific year to retrieve data for (1960-present). Returns latest if not specified. [min: 1960, max: 2030]
 /// * [changes] - Include the change against the previous year, the growth trend, the 5-year average growth rate and the 5- and 10-year compound annual growth rates
 class GdpClient {
@@ -59,7 +59,7 @@ class GdpClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'country': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 3),
+    'country': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 60),
     'year': ValidationRule(type: 'integer', required: false, min: 1960, max: 2030),
     'changes': ValidationRule(type: 'boolean', required: false),
   };
